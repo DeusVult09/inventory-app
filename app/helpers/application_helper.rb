@@ -16,3 +16,4 @@ def oauth_providers
     {name: "GitHub", url: "/auth/github", style: "btn-dark" }
   ]
 end
+
