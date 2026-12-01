@@ -6,6 +6,6 @@ class SeedDefaultCategories < ActiveRecord::Migration[8.1]
   end
   
   def down
-    
+    Category.where(name: %w[Equipment Furniture Book Other]).delete_all
   end
 end

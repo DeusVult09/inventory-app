@@ -43,14 +43,16 @@ class InventoriesController < ApplicationController
   end
 
   def destroy
-    @inventory.destroy
+    @inventory.destroyc
     redirect_to inventories_path, notice: "Inventory was successfully deleted"
   end
 
   private
 
     def authorize_user
-      status :forbidden, alert: "You are not authorized to perform this action!" unless @inventory.creator == current_user
+      return if @inventory.creator == current_user || current_user&.admin? 
+
+      redirect_to inventory_path(@inventory), alert: "You are not authorized to perform this action!"
     end
     
     def set_inventory
