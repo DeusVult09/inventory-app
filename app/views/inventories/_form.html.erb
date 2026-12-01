@@ -7,6 +7,7 @@
         <th>Category</th>
         <th>Creator</th>
         <th>Items</th>
+        <th>Visibility</th>
       </tr>
     </thead>
     <tbody>
@@ -16,6 +17,7 @@
         <td><%= inventory.category.name %></td>
         <td><%= inventory.creator.name %></td>
         <td><%= inventory.items_count %></td>
+        <td><%= inventory.is_public ? "Public" : "Private" %></td>
       </tr>
       <% end %>
     </tbody>
@@ -29,6 +31,8 @@
         <th>Category</th>
         <th>Creator</th>
         <th>Items</th>
+        <th>Visibility</th>
+
       </tr>
     </thead>
     <tbody>
@@ -38,6 +42,7 @@
         <td><%= inventory.category.name %></td>
         <td><%= inventory.creator.name %></td>
         <td><%= inventory.items_count %></td>
+        <td><%= inventory.is_public ? "Public" : "Private" %></td>
       </tr>
       <% end %>
     </tbody>
