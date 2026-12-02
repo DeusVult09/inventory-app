@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "users/show"
   get "/privacy", to: "pages#privacy"
   get "/terms", to: "pages#terms"
   get "/auth/:provider/callback", to: "sessions#create"
