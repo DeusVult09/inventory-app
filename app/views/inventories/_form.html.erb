@@ -15,7 +15,7 @@
       <tr>
         <td><%= link_to inventory.title, inventory %></td>
         <td><%= inventory.category.name %></td>
-        <td><%= inventory.creator.name %></td>
+        <td><%= link_to inventory.creator.name, user_path(inventory.creator) %></td>
         <td><%= inventory.items_count %></td>
         <td><%= inventory.is_public ? "Public" : "Private" %></td>
       </tr>
@@ -40,7 +40,7 @@
       <tr>
         <td><%= link_to inventory.title, inventory %></td>
         <td><%= inventory.category.name %></td>
-        <td><%= inventory.creator.name %></td>
+        <td><%= link_to inventory.creator.name, user_path(inventory.creator) %></td>
         <td><%= inventory.items_count %></td>
         <td><%= inventory.is_public ? "Public" : "Private" %></td>
       </tr>
