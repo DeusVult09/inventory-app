@@ -43,7 +43,7 @@ class InventoriesController < ApplicationController
   end
 
   def destroy
-    @inventory.destroyc
+    @inventory.destroy
     redirect_to inventories_path, notice: "Inventory was successfully deleted"
   end
 

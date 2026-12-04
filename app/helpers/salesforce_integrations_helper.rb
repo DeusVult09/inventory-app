@@ -1,2 +1,3 @@
 module SalesforceIntegrationsHelper
+
 end
