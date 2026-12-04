@@ -1,6 +1,15 @@
-
-<div class="d-flex gap-2 m-3">
-  <%= link_to "Back to Inventories", root_path, class: "btn btn-outline-info" %>
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <h4>Name:</h4>
+      <p><%= @user.name %></p>
+      <h4>Email:</h4>
+      <p><%= @user.email %></p>
+      <h4>Provider</h4>
+      <p><%= @user.provider %></p>
+      <br />
+      <div class="d-flex gap-2 mt-3">
+        <%= link_to "Back to Inventories" , root_path, class: "btn
+        btn-outline-info" %>
+      </div>
+    </div>
 </div>
-
-
