@@ -5,8 +5,7 @@
       <h4>Email:</h4>
       <p><%= @user.email %></p>
       <h4>Provider</h4>
-      <p><%= @user.provider %></p>
-      <br />
+      <p><%= @user.provider == "google_oauth2" ? "Google" : "Github" %></p>
       <div class="d-flex gap-2 mt-3">
         <%= link_to "Back to Inventories" , root_path, class: "btn
         btn-outline-info" %>
