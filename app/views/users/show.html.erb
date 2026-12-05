@@ -7,8 +7,10 @@
       <h4>Provider</h4>
       <p><%= @user.provider == "google_oauth2" ? "Google" : "Github" %></p>
       <div class="d-flex gap-2 mt-3">
-        <%= link_to "Back to Inventories" , root_path, class: "btn
-        btn-outline-info" %>
+        <%= link_to "Back to Inventories" , root_path, class: "btn btn-outline-info" %>
+        <% if current_user == @user %>
+          <%= link_to "Connect to Salesforce", new_salesforce_integration_path, class: "btn btn-outline-primary" %>
+        <% end %>
       </div>
     </div>
 </div>
