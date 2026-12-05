@@ -2,16 +2,18 @@
     <div class="col-12 col-md-8 col-lg-6">
         <%= form_with url: salesforce_integration_path do |form| %>
           <div class="salesforce-form">
-            <%= form.label :company_name, "Company Name" %>
+            <%= form.label :company_name, "Company Name", class: "form-label" %>
             <%= form.text_field :company_name, required: true, class: "form-control" %>
-            <%= form.label :phone_number, "Phone Number" %>
+            <%= form.label :phone, "Phone Number", class: "form-label" %>
             <%= form.telephone_field :phone, class: "form-control" %>
-            <%= form.label :job_title, "Job Title" %>
+            <%= form.label :job_title, "Job Title", class: "form-label" %>
             <%= form.text_field :job_title, class: "form-control" %>
           </div>
-          <div>
-            <%= form.submit "Connect to Salesforce", class: "btn btn-success %>
+          <div class="d-flex gap-2 mt-3">
+            <%= form.submit "Connect to Salesforce", class: "btn btn-success" %>
+            <%= link_to "Cancel", user_path(current_user), class: "btn btn-outline-secondary" %>
           </div>
         <% end %> 
     </div>
-</div>   
+</div>
+
