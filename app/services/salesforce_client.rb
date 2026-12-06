@@ -3,7 +3,7 @@ require 'json'
 require 'uri'
 
 class SalesforceClient
-  class ApiError < StandardError, end;
+  class ApiError < StandardError; end
 
   def initialize
     @domain_url = ENV.fetch('SALESFORCE_DOMAIN_URL').strip
