@@ -1,7 +1,9 @@
+require 'net/http'
+require 'json'
+require 'uri'
+
 class SalesforceClient
-  require 'net/http'
-  require 'json'
-  require 'uri'
+  class ApiError < StandardError, end;
 
   def initialize
     @domain_url = ENV.fetch('SALESFORCE_DOMAIN_URL').strip
@@ -17,6 +19,6 @@ class SalesforceClient
   def manage_response
     response = Net::HTTP.post_form(@base_url, { grant_type: "client_credentials", client_id: @client_id, client_secret: @client_secret })
     data = JSON.parse(response.body)
-    data["access_token"] ? response.is_a?(Net::HTTPSuccess) : ErrorApi
+    response.is_a?(Net::HTTPSuccess) ? ApiError, ( data["error"] || "Salesforce auth failed") : data["access_token"]
   end
 end
