@@ -43,9 +43,9 @@
     <%= yield %>
     <footer class="container mt-5 mb-4 pt-3 border-top text-center">
       <% if current_user %>
-        <%= link_to "Create support ticket", new_inventory_ticket_path, 
+        <%= link_to "Create support ticket", new_inventory_ticket_path( 
         source_url: request.original_url,
-        inventory_title: (@inventory&.persisted? ? @inventory.title : nil), class: "btn btn-outline-primary btn-m"  %>
+        inventory_title: (@inventory&.persisted? ? @inventory.title : nil)), class: "btn btn-outline-primary btn-m"  %>
       <% end %>
     </footer>
   </body>
