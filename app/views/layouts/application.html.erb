@@ -45,7 +45,7 @@
       <% if current_user %>
         <%= link_to "Create support ticket", new_inventory_ticket_path, 
         source_url: request.original_url,
-        inventory_title: (@inventory&.persisted? ? @inventory.title : nil), class: "btn btn-outline-primary btn-sm"  %>
+        inventory_title: (@inventory&.persisted? ? @inventory.title : nil), class: "btn btn-outline-primary btn-m"  %>
       <% end %>
     </footer>
   </body>
