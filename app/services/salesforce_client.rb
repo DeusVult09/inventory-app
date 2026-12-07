@@ -37,15 +37,21 @@ class SalesforceClient
     end
     
     @data
+  end  
+  
+  def create_salesforce_account
+    get_access_token
+    create_account
+    create_contact
   end
 
+  private 
+
   def create_account(token, company_name:, phone:)
-    post_json(token, { Name: company_name, Phone: phone })
+    data = post_json("/services/data/v60.0/sobjects/Account", 
+    token, { Name: company_name, Phone: phone })
     data[:id]
   end
 
-  def create_contact
-    
-  end
 end
 
