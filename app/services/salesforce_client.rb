@@ -35,14 +35,13 @@ class SalesforceClient
     unless @response.is_a?(Net::HTTPSuccess)
       raise ApiError, ( @data["error_description"] || "Salesforce API request failed") 
     end
-    
     @data
   end  
   
   def create_salesforce_account
-    get_access_token
-    create_account
-    create_contact
+    token = get_access_token
+    account_id = create_account(token, company_name: company_name, phone: phone)
+    create_contact(token, user: user, phone: phone, job_title: job_title, account_id: account_id)
   end
 
   private 
@@ -53,5 +52,18 @@ class SalesforceClient
     data[:id]
   end
 
+  
+  def create_contact(token, user:, phone:, job_title:, account_id:)
+    first_name, last_name = split_name(user.name)
+    post_json(token, FirstName: first_name, LastName: last_name, 
+    Email: user.email, Phone: phone, Title: job_title, AccountId: account_id)
+  end
+
+  def split_name(full_name)
+    name = full_name.to_s.split
+    return [nil, "User"] if name.empty?
+    return [nil, name.first] if name.one?
+    [name.first, name[1..].join(" ")]
+  end
 end
 
