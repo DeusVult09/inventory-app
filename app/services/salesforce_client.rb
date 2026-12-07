@@ -38,7 +38,7 @@ class SalesforceClient
     @data
   end  
   
-  def create_salesforce_account
+  def create_salesforce_account(user:, company_name:, phone:, job_title:)
     token = get_access_token
     account_id = create_account(token, company_name: company_name, phone: phone)
     create_contact(token, user: user, phone: phone, job_title: job_title, account_id: account_id)
