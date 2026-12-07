@@ -19,6 +19,22 @@ class SalesforceClient
   def manage_response
     response = Net::HTTP.post_form(@base_url, { grant_type: "client_credentials", client_id: @client_id, client_secret: @client_secret })
     data = JSON.parse(response.body)
-    response.is_a?(Net::HTTPSuccess) ? ApiError, ( data["error"] || "Salesforce auth failed") : data["access_token"]
+    raise ApiError, ( data["error"] || "Salesforce auth failed") unless response.is_a?(Net::HTTPSuccess) 
+    data["access_token"]
   end
+
+  def post_json(api_path, token, dataload)
+    uri = URI("#{@domain_url}#{api_path}")
+    headers = {"Authorization" => "Bearer #{token}", "Content-Type" => "application/json"}
+    @response = Net::HTTP.post(uri, dataload.to_json, headers)
+    @data = JSON.parse(@response.body)
+  end
+
+  def api_error_check
+    raise ApiError, ( @data["error_description"] || "Salesforce API request failed") unless @response.is_a?(Net::HTTPSuccess)
+    @data
+  end
+
+
 end
+
