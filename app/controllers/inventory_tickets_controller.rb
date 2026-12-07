@@ -1,0 +1,2 @@
+class InventoryTicketsController < ApplicationController
+end
