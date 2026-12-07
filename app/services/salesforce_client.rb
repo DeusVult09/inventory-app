@@ -28,6 +28,7 @@ class SalesforceClient
     headers = {"Authorization" => "Bearer #{token}", "Content-Type" => "application/json"}
     @response = Net::HTTP.post(uri, dataload.to_json, headers)
     @data = JSON.parse(@response.body)
+    api_error_check
   end
 
   def api_error_check
