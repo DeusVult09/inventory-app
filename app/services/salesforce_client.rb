@@ -31,10 +31,20 @@ class SalesforceClient
   end
 
   def api_error_check
-    raise ApiError, ( @data["error_description"] || "Salesforce API request failed") unless @response.is_a?(Net::HTTPSuccess)
+    unless @response.is_a?(Net::HTTPSuccess)
+      raise ApiError, ( @data["error_description"] || "Salesforce API request failed") 
+    end
+    
     @data
   end
 
+  def create_account(token, company_name:, phone:)
+    post_json(token, { Name: company_name, Phone: phone })
+    data[:id]
+  end
 
+  def create_contact
+    
+  end
 end
 
