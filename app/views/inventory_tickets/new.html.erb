@@ -8,13 +8,13 @@
       </div>
 
       <div class="mb-3">
-        <%= form.label :summary, "Summary", required: true, class: "form-label" %>
-        <%= form.text_area :summary, class: "form-control" %>
+        <%= form.label :summary, "Summary", class: "form-label" %>
+        <%= form.text_area :summary, required: true, class: "form-control" %>
       </div>
 
       <div class="mb-3">
         <%= form.label :priority, "Select level of priority", class: "form-label" %>
-        <%= form.select :priority, ["High", "Average", "Low"], {}, class: "form-select"
+        <%= form.select :priority, ["High", "Average", "Low"], {}, class: "form-select" %>
       </div>
 
       <div class="d-flex gap-2 mt-3">
