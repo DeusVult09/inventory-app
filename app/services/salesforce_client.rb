@@ -49,7 +49,7 @@ class SalesforceClient
   def create_account(token, company_name:, phone:)
     data = post_json("/services/data/v60.0/sobjects/Account", 
     token, { Name: company_name, Phone: phone })
-    data[:id]
+    data["id"]
   end
 
   
