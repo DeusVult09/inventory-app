@@ -2,21 +2,20 @@ require 'net/http'
 require 'json'
 require 'uri'
 
-BASE_URL = URI("https://dropboxapi.com")
-
 class DropboxClient
   class ApiError < StandardError; end
+
+  BASE_URL = URI("https://dropboxapi.com")
 
   def initialize
     @dropbox_access_token = ENV.fetch('DROPBOX_ACCESS_TOKEN').strip
   end
 
   def post_ticket(ticket_data)
-    headers = {Authorization => "Bearer #{@dropbox_access_token}", "Content-Type" => "application/octet-stream", 
-    "Dropbox-API-Arg" => { path: "/ticket_#{Time.now.to_i}.json", 
-    mode: "add", 
+    headers = {"Authorization" => "Bearer #{@dropbox_access_token}", "Content-Type" => "application/octet-stream", 
+    "Dropbox-API-Arg" => { path: "/ticket_#{Time.now.to_i}.json", mode: "add", 
     autorename: true }.to_json }
-    @response = Net::HTTP.post(uri, ticket_data.to_json, headers)
+    @response = Net::HTTP.post(BASE_URL, ticket_data.to_json, headers)
     api_error_check
   end
 
@@ -25,5 +24,4 @@ class DropboxClient
     data = JSON.parse(@response.body)
     raise ApiError, (data["error_summary"] || "Dropbox upload failed")
   end
-
 end
