@@ -55,7 +55,7 @@ class SalesforceClient
   
   def create_contact(token, user:, phone:, job_title:, account_id:)
     first_name, last_name = split_name(user.name)
-    post_json(token, FirstName: first_name, LastName: last_name, 
+    post_json("/services/data/v60.0/sobjects/Contact", token, FirstName: first_name, LastName: last_name, 
     Email: user.email, Phone: phone, Title: job_title, AccountId: account_id)
   end
 
