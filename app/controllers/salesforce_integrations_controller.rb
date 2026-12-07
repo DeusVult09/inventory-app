@@ -16,6 +16,6 @@ class SalesforceIntegrationsController < ApplicationController
   private 
 
   def salesforce_params
-    params.expect(create_salesforce_account: [:company_name, :phone, :job_title]).to_h.symbolize_keys
+    params.permit(:company_name, :phone, :job_title).to_h.symbolize_keys
   end
 end
