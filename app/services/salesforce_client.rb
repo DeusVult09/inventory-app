@@ -33,7 +33,7 @@ class SalesforceClient
 
   def api_error_check
     unless @response.is_a?(Net::HTTPSuccess)
-      raise ApiError, ( @data["error_description"] || "Salesforce API request failed") 
+      raise ApiError, ( @data["error_summary"] || "Salesforce API request failed") 
     end
     @data
   end  

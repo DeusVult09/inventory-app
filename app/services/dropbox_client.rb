@@ -11,14 +11,19 @@ class DropboxClient
     @dropbox_access_token = ENV.fetch('DROPBOX_ACCESS_TOKEN').strip
   end
 
-  def send_ticket(ticket_data)
+  def post_ticket(ticket_data)
     headers = {Authorization => "Bearer #{@dropbox_access_token}", "Content-Type" => "application/octet-stream", 
     "Dropbox-API-Arg" => { path: "/ticket_#{Time.now.to_i}.json", 
     mode: "add", 
     autorename: true }.to_json }
-    response = Net::HTTP.post(uri, ticket_data.to_json, headers)
-    
+    @response = Net::HTTP.post(uri, ticket_data.to_json, headers)
+    api_error_check
   end
 
+  def api_error_check
+    return if @response.is_a?(Net::HTTPSuccess)
+    data = JSON.parse(@response.body)
+    raise ApiError, (data["error_summary"] || "Dropbox upload failed")
+  end
 
 end
