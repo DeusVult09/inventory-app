@@ -5,7 +5,7 @@ require 'uri'
 class DropboxClient
   class ApiError < StandardError; end
 
-  BASE_URL = URI("https://dropboxapi.com")
+  BASE_URL = URI("https://content.dropboxapi.com/2/files/upload")
 
   def initialize
     @dropbox_access_token = ENV.fetch('DROPBOX_ACCESS_TOKEN').strip
@@ -18,6 +18,9 @@ class DropboxClient
     @response = Net::HTTP.post(BASE_URL, ticket_data.to_json, headers)
     api_error_check
   end
+
+
+  private 
 
   def api_error_check
     return if @response.is_a?(Net::HTTPSuccess)
