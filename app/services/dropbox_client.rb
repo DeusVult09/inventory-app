@@ -21,8 +21,8 @@ class DropboxClient
 
 
   private 
+
   def api_error_check
-    
     return @data if @response.is_a?(Net::HTTPSuccess)
     error_message = @data.is_a?(Array) ? @data.first["message"] : (@data["error_description"] || @data["error"])
     raise ApiError, (error_message || "Salesforce API request failed")
