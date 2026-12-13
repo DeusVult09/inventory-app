@@ -13,7 +13,7 @@ A Ruby on Rails application for managing inventories, tracking items and integra
 https://drive.google.com/file/d/1J5iXo-oqscIWb9peDwuPpunbVv595049/view?usp=drive_link
 
 ### Support Ticket -> Dropbox -> Power Automate
-https://drive.google.com/file/d/1WM_WfQos0MUiskCiIdX3bv_R76JBXiJp/view?usp=drive_link
+https://drive.google.com/file/d/1M98ND97P53yArxK4b5kcx_m2kX9T9yAt/view?usp=drive_link
 
 
 ## Tech Stack
